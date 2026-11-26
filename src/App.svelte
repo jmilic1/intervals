@@ -140,8 +140,8 @@
   let previous: { answer: AnswerId; first: number; category: Category } | null = null;
 
   // Picks the interval (in compare mode: the rare one 1 in 6 times, otherwise
-  // any allowed interval) and a random first note from the root octave (see
-  // ROOT_OCTAVE in piano.ts). Ascending and harmonic go up from that note;
+  // any allowed interval) and a random first note from the root octaves (see
+  // ROOT_OCTAVES in piano.ts). Ascending and harmonic go up from that note;
   // descending goes down from it, so its first note is the higher one.
   function nextQuestion() {
     const id = activePair ? pickFromPair(activePair, rare) : randomItem(allowed);
@@ -170,7 +170,7 @@
 
     play(question);
     // Fetch the rest of the recordings this category can need in the
-    // background (an octave above or below the root octave), so the next
+    // background (an octave above or below the root octaves), so the next
     // questions play right away.
     const lowest = ROOT_NOTES[0];
     const highest = ROOT_NOTES[ROOT_NOTES.length - 1];

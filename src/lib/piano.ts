@@ -74,14 +74,16 @@ for (const [path, url] of Object.entries(files)) {
 /** MIDI numbers of every note with a vH recording, low to high. */
 export const RECORDED_NOTES = [...recordings.keys()].sort((a, b) => a - b);
 
-/** Which octave the bottom note of each interval comes from. */
-const ROOT_OCTAVE = 4;
+/** Which octaves the first note of each interval can come from. */
+const ROOT_OCTAVES = [3, 4, 5];
 
-/** All 12 notes of ROOT_OCTAVE (for octave 4: C4 up to B4). Each question
+/** All 12 notes of every octave in ROOT_OCTAVES (C3 up to B5). Each question
  *  picks one: the bottom note for ascending and harmonic intervals, the top
  *  note for descending ones. Notes without their own recording are made
  *  from the nearest one, the same way as any other note. */
-export const ROOT_NOTES = Array.from({ length: 12 }, (_, i) => (ROOT_OCTAVE + 1) * 12 + i);
+export const ROOT_NOTES = ROOT_OCTAVES.flatMap((octave) =>
+    Array.from({ length: 12 }, (_, i) => (octave + 1) * 12 + i),
+);
 
 /** The vH recording closest to `note`. That's the one we pitch-shift.
  *  Notes that only have a vL recording (like C4) get a neighbor's vH
